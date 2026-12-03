@@ -1,0 +1,10 @@
+# verify_metrics.py needs only numpy (tested: Python 3.14, numpy 2.5).
+# The notebooks ran on Google Colab, where torch/sklearn/pandas are preinstalled;
+# their versions were not recorded, so they are left unpinned.
+numpy
+torch
+scikit-learn
+pandas
+pyarrow
+h5py
+gdown

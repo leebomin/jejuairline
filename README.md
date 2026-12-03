@@ -79,6 +79,8 @@ v1.2에서 발견한 데이터 누수가 v3 설계의 출발점이 되었습니�
 jejuairline/
 ├── README.md
 ├── CHANGELOG.md                  버전별 변경 이력
+├── verify_metrics.py             저장된 예측값으로 핵심 수치 재계산(GPU 불필요)
+├── requirements.txt
 ├── final/                        최종본 (v3)
 │   ├── README.md                 폴더 안내
 │   ├── technical_report.md       기술문서: 설계, 결과, 한계, 인용 문헌, 재현 방법
@@ -95,6 +97,8 @@ jejuairline/
 ## 실행 방법
 
 모든 노트북은 Google Colab GPU 런타임 기준입니다.
+
+**핵심 수치 검증 (GPU·원본 데이터 불필요)**: `pip install numpy` 후 `python verify_metrics.py`를 실행하면, 저장된 `predictions.npz`에서 위 핵심 결과(커버리지, 권고 시점 위반율, 정책 시뮬레이션 고장 수, 모델 2 정확도·AUC·우도비)를 다시 계산해 `metrics.json`과 대조합니다. 몇 초면 끝납니다.
 
 1. **모델 1**: NASA [Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/)의 "Turbofan Engine Degradation Simulation-2"에서 `N-CMAPSS_DS01-005.h5`, `DS02-006.h5`, `DS03-012.h5`를 받아 Google Drive에 올린 뒤 `final/model1_rul/model1_rul.ipynb`를 위에서부터 실행합니다. 학습은 T4 기준 약 1.5~2시간이며, 저장된 예측값(`predictions.npz`)으로 정책 시뮬레이션만 재현할 수도 있습니다.
 2. **모델 2**: `final/model2_diagnosis/model2_diagnosis.ipynb`를 실행하면 NGAFID 데이터(4.3GB)를 자동으로 내려받습니다. 전처리 20~40분, 학습 40~60분이 걸립니다.
@@ -117,3 +121,5 @@ h5 파일(파일당 약 3GB)과 NGAFID 원본은 용량 때문에 저장소에 �
 - 전체 인용 문헌은 [기술문서 5절](final/technical_report.md#5-인용-문헌-역할별)에 정리되어 있습니다.
 
 결과보고서(.hwp)와 발표자료(.pptx)는 팀원 실명이 포함된 심사 제출용 문서여서 공개하지 않았습니다.
+
+코드는 [MIT License](LICENSE)를 따릅니다. N-CMAPSS와 NGAFID 데이터는 각 제공처의 이용 조건을 따릅니다.
