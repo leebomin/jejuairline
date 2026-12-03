@@ -55,6 +55,7 @@ Design, results and references are in the [technical report](final/technical_rep
 ```
 final/      final version (v3): notebooks, metrics, predictions, UI mockups, technical report
 archive/    development history (v1.0 to v2)
+experiments/  post-submission experiments (model 2 recalibration)
 verify_metrics.py   recompute headline numbers from saved predictions
 ```
 
@@ -65,7 +66,7 @@ Notebooks target a Google Colab GPU runtime. Model 1 needs the N-CMAPSS `DS01-00
 - Model 1 is trained on simulation data with only 34 engines; systematic bias on some engines (3 LPT units) is not removed by calibration alone.
 - Model 2 uses small-aircraft (Cessna 172) data; sensitivity and specificity must be re-estimated before use on turbofans.
 - No shared records exist for the same engine across both datasets, so gating with real model 2 alerts is unvalidated. Model 2's specificity of 0.59 means frequent false alarms, so gating may stay close to the conservative point.
-- Model 2 underestimates short-horizon maintenance probability (2-day: predicted 0.339, observed 0.404).
+- Model 2 underestimates short-horizon maintenance probability (2-day: predicted 0.339, observed 0.404). A post-submission cross-fold recalibration on the saved predictions brings it to 0.407 ([experiment](experiments/model2_recalibration/), Korean).
 - Model 1 caps RUL labels at 50 cycles, so its RMSE is not comparable with v1 results capped at 125.
 
 Code is under the [MIT License](LICENSE). N-CMAPSS and NGAFID follow their providers' terms.
