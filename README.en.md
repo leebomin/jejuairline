@@ -1,6 +1,6 @@
 # Jeju Air Engine Predictive Maintenance AI PoC
 
-[한국어](README.md)
+[한국어](README.md) · [![verify-metrics](https://github.com/leebomin/jejuairline/actions/workflows/verify.yml/badge.svg)](https://github.com/leebomin/jejuairline/actions/workflows/verify.yml)
 
 A proof of concept for predictive maintenance. It **predicts an engine's remaining useful life (RUL) as a probability distribution** from sensor data, combines it with a **maintenance diagnosis model** trained on real flight records, and decides *when to maintain* on cost and risk.
 
